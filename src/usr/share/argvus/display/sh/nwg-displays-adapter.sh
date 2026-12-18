@@ -129,7 +129,8 @@ if [ "$_status" -eq 0 ]; then
   fi
 
   if command -v notify-send >/dev/null 2>&1; then
-    notify-send "$(argvus_tr display notification.title)" "$(argvus_tr display notification.layout_saved)" >/dev/null 2>&1 || true
+    notify-send -a ARGVUS -i preferences-desktop-display \
+      "$(argvus_tr display notification.title)" "$(argvus_tr display notification.layout_saved)" >/dev/null 2>&1 || true
   fi
 fi
 
