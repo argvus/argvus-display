@@ -46,3 +46,14 @@ mapfile
 orbitbits
 ORBITBITS
 checkdepends
+bitdepth
+cksum
+davidanson
+displayctl
+esac
+hypr
+pycache
+sessionctl
+tcode
+timonwong
+yzhang
