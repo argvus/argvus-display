@@ -115,4 +115,7 @@ parse_nwg_monitors_conf() {
       esac
     }
   done < "$_src_conf"
+  # The last test above is false for a monitor without rotation. That is not a
+  # failure, and it must not stop a caller that runs with `set -e`.
+  return 0
 }

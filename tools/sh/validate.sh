@@ -29,7 +29,7 @@ metadata() {
 		source "$1"
 		printf "%s\n" "$pkgname" "$pkgver" "$pkgrel" "$pkgdesc"
 		printf "%s\n" "${arch[*]}" "${license[*]}" "${depends[*]}"
-		printf "%s\n" "${makedepends[*]}" "${options[*]}"
+		printf "%s\n" "${makedepends[*]}" "${options[*]}" "$url"
 	' bash "$1"
 }
 
@@ -46,6 +46,8 @@ for pkgbuild_dir in packaging/arch/remote packaging/arch/local; do
 		makepkg -p PKGBUILD --printsrcinfo >/dev/null
 	)
 done
+
+python3 tests/test_nwg_monitors_parse.py
 
 git diff --check
 printf 'Validation OK\n'
